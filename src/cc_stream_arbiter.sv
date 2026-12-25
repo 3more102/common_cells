@@ -53,6 +53,33 @@ module cc_stream_arbiter #(
     );
 
   end else if (ArbMode == cc_pkg::ARB_PRIO) begin : gen_prio_arb
+    logic [NumInp-1:0] arb_req;
+
+    if (NumInp > 1) begin : gen_prio_lock
+      logic              locked_q;
+      logic [NumInp-1:0] req_q;
+
+      // ExtPrio fixes the priority at zero, but does not provide LockIn.
+      // Retain the original set of contenders across a stalled output so
+      // that a newly arriving high-priority request cannot change its data.
+      assign arb_req = locked_q ? req_q : inp_valid_i;
+
+      always_ff @(posedge clk_i or negedge rst_ni) begin
+        if (!rst_ni) begin
+          locked_q <= 1'b0;
+          req_q    <= '0;
+        end else if (clr_i) begin
+          locked_q <= 1'b0;
+          req_q    <= '0;
+        end else begin
+          locked_q <= oup_valid_o && !oup_ready_i;
+          if (!locked_q) req_q <= inp_valid_i;
+        end
+      end
+    end else begin : gen_prio_passthrough
+      assign arb_req = inp_valid_i;
+    end
+
     cc_rr_arb_tree #(
       .NumIn    (NumInp),
       .data_t   (data_t),
@@ -64,7 +91,7 @@ module cc_stream_arbiter #(
       .rst_ni,
       .clr_i,
       .rr_i   ('0),
-      .req_i  (inp_valid_i),
+      .req_i  (arb_req),
       .gnt_o  (inp_ready_o),
       .data_i (inp_data_i),
       .gnt_i  (oup_ready_i),
