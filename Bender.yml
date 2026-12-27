@@ -131,6 +131,7 @@ sources:
     files:
       # Level 0
       - test/cc_addr_decode_tb.sv
+      - test/cc_credit_counter_tb.sv
       - test/cc_cb_filter_tb.sv
       - test/cc_cdc_2phase_tb.sv
       - test/cc_cdc_2phase_clearable_tb.sv
