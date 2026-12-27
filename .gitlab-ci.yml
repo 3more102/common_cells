@@ -82,6 +82,7 @@ tests:
           - cc_clk_int_div_tb
           - cc_clk_int_div_static_tb
           - cc_clk_mux_glitch_free_tb
+          - cc_delta_counter_tb
           - cc_id_queue_tb
           - cc_isochronous_crossing_tb
           - cc_passthrough_stream_fifo_tb
