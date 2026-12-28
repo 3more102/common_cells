@@ -139,6 +139,7 @@ sources:
       - test/cc_cdc_fifo_gray_tb.sv
       - test/cc_cdc_fifo_tb.sv
       - test/cc_cdc_fifo_clearable_tb.sv
+      - test/cc_edge_propagator_ack_tb.sv
       - test/cc_fifo_tb.sv
       - test/cc_graycode_tb.sv
       - test/cc_id_queue_tb.sv
