@@ -24,7 +24,7 @@ call_vsim() {
 }
 
 #call_vsim cc_cdc_fifo_tb # currently broken
-for tb in cc_cdc_2phase_tb cc_fifo_tb cc_graycode_tb cc_id_queue_tb cc_popcount_tb cc_stream_register_tb cc_addr_decode_tb; do
+for tb in cc_cdc_2phase_tb cc_fifo_tb cc_graycode_tb cc_id_queue_tb cc_mem_to_banks_detailed_tb cc_popcount_tb cc_stream_register_tb cc_addr_decode_tb; do
     call_vsim $tb
 done
 
